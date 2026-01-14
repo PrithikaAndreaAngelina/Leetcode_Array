@@ -4,21 +4,22 @@ class Main {
     public static void main(String[] args) {
         int arr1[] = {1,3};
         int arr2[] = {2,4};
-//merge two arrays
         int mergeArray[] = IntStream.concat(Arrays.stream(arr1),(Arrays.stream(arr2))).toArray();
         int n = mergeArray.length;
-//sorting arrays
         Arrays.sort(mergeArray);
         // for(int i = 0;i<n;i++){
         // System.out.println(mergeArray[i]);
         // }
         System.out.println(Arrays.toString(mergeArray));
-//prints the middle element if the n is even or odd
         if(n/2==1){
-            System.out.println(mergeArray[n/2]);
+            double res = mergeArray[n/2];
+            //you cant use println here
+            System.out.printf("%.5f",res);
         }
         else{
-            System.out.println(mergeArray[n/2-1]+" "+mergeArray[n/2]);
+            int sum = mergeArray[n/2-1]+mergeArray[n/2];
+            double res = sum/2.0;
+            System.out.printf("%.5f",res);
         }
     }
 }
